@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WATER SPACE — Muestra de tipografías</title>
+
+  <!-- Importar fuentes desde Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;700&family=Bebas+Neue&family=Bitter:wght@400;700&family=Cinzel&family=Fjalla+One&family=Lato:wght@400;700&family=Merriweather:wght@300;700&family=Montserrat:wght@400;700&family=Nunito:wght@400;700&family=Open+Sans:wght@400;700&family=Poppins:wght@300;400;700&family=Pacifico&family=Playfair+Display:wght@400;700&family=PT+Sans&family=Raleway:wght@300;600&family=Roboto:wght@400;700&family=Source+Sans+3:wght@400;700&family=Work+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --page-bg-accent: #042233;
+      --overlay: rgba(3,18,28,0.6);
+      --title-white: #ffffff;
+    }
+
+    html,body{height:100%;margin:0;font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:#08151a; color:#fff}
+
+    /* CONTENEDOR PRINCIPAL */
+    .hero{
+      min-height:60vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* IMAGEN DE FONDO: reemplaza las URLs por tus imágenes si quieres */
+    .hero::before{
+      content:"";
+      position:absolute;inset:0;
+      background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80'),
+                        url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1600&q=80');
+      /* primera imagen encima (ola), segunda debajo (espacio/estrella) */
+      background-size: cover, cover;
+      background-position: center top, center bottom;
+      mix-blend-mode: normal;
+      filter: saturate(1.05) contrast(1.02) brightness(0.9);
+      z-index:0;
+    }
+
+    /* máscara degradada para conseguir efecto mitad agua / mitad espacio */
+    .hero::after{
+      content:""; position:absolute; inset:0; z-index:1;
+      background: linear-gradient(to bottom, rgba(4,34,51,0.25) 0%, rgba(4,34,51,0.45) 45%, rgba(2,9,18,0.95) 75%);
+    }
+
+    .hero-inner{position:relative;z-index:2; text-align:center; padding:6rem 2rem 4rem}
+
+    .title-big{
+      font-family: 'Montserrat', 'Poppins', sans-serif;
+      font-weight:800;
+      letter-spacing:6px;
+      font-size:clamp(48px,9vw,140px);
+      margin:0; line-height:0.85;
+      color:var(--title-white);
+      text-transform:uppercase;
+      text-shadow: 0 8px 30px rgba(2,8,12,0.55);
+    }
+
+    .title-sub{
+      font-family: 'Playfair Display', 'Merriweather', serif;
+      font-weight:300;
+      font-size:clamp(20px,3.5vw,48px);
+      margin:0.25rem 0 1.5rem;
+      color:rgba(255,255,255,0.92);
+      letter-spacing:6px;
+      text-transform:uppercase;
+    }
+
+    .cta{
+      display:inline-block;padding:0.6rem 1.25rem;border-radius:999px;border:1px solid rgba(255,255,255,0.25);font-weight:600;text-decoration:none;color:white;font-size:0.95rem;background:rgba(255,255,255,0.03)
+    }
+
+    /* SECCIÓN DE TIPOGRAFÍAS */
+    .fonts-section{background:linear-gradient(180deg, rgba(2,7,12,1) 0%, rgba(5,18,24,1) 100%); padding:3rem 1.25rem 6rem}
+    .fonts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;max-width:1200px;margin:0 auto}
+
+    .font-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:1.25rem;border-radius:12px;border:1px solid rgba(255,255,255,0.04);min-height:120px;display:flex;flex-direction:column;justify-content:center}
+    .sample{font-size:72px;line-height:0.95;margin:0 0.25rem 0.5rem;color:#fff;text-transform:uppercase}
+    .meta{font-size:14px;color:rgba(255,255,255,0.6);letter-spacing:0.6px}
+
+    /* CLASES DE EJEMPLO PARA CADA TIPOGRAFÍA */
+    .f-montserrat{font-family:'Montserrat', sans-serif}
+    .f-poppins{font-family:'Poppins', sans-serif}
+    .f-playfair{font-family:'Playfair Display', serif}
+    .f-roboto{font-family:'Roboto', sans-serif}
+    .f-lato{font-family:'Lato', sans-serif}
+    .f-open{font-family:'Open Sans', sans-serif}
+    .f-raleway{font-family:'Raleway', sans-serif}
+    .f-pacifico{font-family:'Pacifico', cursive}
+    .f-anton{font-family:'Anton', sans-serif}
+    .f-bebas{font-family:'Bebas Neue', cursive}
+    .f-merri{font-family:'Merriweather', serif}
+    .f-nunito{font-family:'Nunito', sans-serif}
+    .f-source{font-family:'Source Sans 3', sans-serif}
+    .f-pt{font-family:'PT Sans', sans-serif}
+    .f-archivo{font-family:'Archivo', sans-serif}
+    .f-work{font-family:'Work Sans', sans-serif}
+    .f-cinzel{font-family:'Cinzel', serif}
+    .f-fjalla{font-family:'Fjalla One', sans-serif}
+    .f-bitter{font-family:'Bitter', serif}
+
+    /* responsivo: reducir el tamaño de muestra en pantallas chicas */
+    @media (max-width:600px){
+      .sample{font-size:42px}
+      .hero-inner{padding:4rem 1rem 2rem}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <h1 class="title-big">WATER</h1>
+      <h2 class="title-sub">SPACE</h2>
+      <a class="cta" href="#fonts">Ver tipografías</a>
+    </div>
+  </header>
+
+  <main id="fonts" class="fonts-section">
+    <div class="fonts-grid">
+
+      <div class="font-card">
+        <p class="sample f-montserrat">EJEMPLO</p>
+        <div class="meta">font-family: 'Montserrat', sans-serif;</div>
+      </div>
+
+      <div class="font-card">
+        <p class="sample f-poppins">EJEMPLO</p>
+        <div class="meta">font-family: 'Poppins', sans-serif;</div>
+      </div>
+
+      <div class="font-card">
+        <p class="sample f-playfair">EJEMPLO</p>
+        <div class="meta">font-family: 'Playfair Display', serif;</div>
+      </div>
+
+      <div class="font-card">
+        <p class="sample f-roboto">EJEMPLO</p>
+        <div class="meta">font-family: 'Roboto', sans-serif;</div>
+      </div>
+
+      <div class="font-card">
+        <p class="sample f-lato">EJEMPLO</p>
+        <div class="meta">font-family: 'Lato', sans-serif;</div>
+      </div>
+
+      <div class="font-card">
+        <p class="sample f-open">EJEMPLO</p>
+        <div class="meta">font-family: 'Open Sans', sans-serif;</div>
+      </div>
+
+      <div class="font-card">
+        <p class="sample f-raleway">EJEMPLO</p>
+        <div class="meta">font-family: 'Raleway', sans-serif;</div>
+      </div>
+
+      <div class="font-card">
+        <p class="sample f-pacifico">EJEMPLO</p>
+        <div class="meta">font-family: 'Pacifico', cursive;</div>
+      </div>
+
+      <div class="font-card">
+        <p class="sample f-anton">EJEMPLO</p>
+        <div class="meta">font-family: 'Anton', sans-serif;</div>
+      </div>
+
+      <div class="font-card">
+        <p class="sample f-bebas">EJEMPLO</p>
+        <div class="meta">font-family: 'Bebas Neue', cursive;</div>
+      </div>
+
+      <div class="font-card">
+        <p class="sample f-merri">EJEMPLO</p>
+        <div class="meta">font-family: 'Merriweather', serif;</div>
+      </div>
+
+      <div class="font-card">
+        <p class="sample f-nunito">EJEMPLO</p>
+        <div class="meta">font-family: 'Nunito', sans-serif;</div>
+      </div>
+
+      <div class="font-card">
+        <p class="sample f-source">EJEMPLO</p>
+        <div class="meta">font-family: 'Source Sans 3', sans-serif;</div>
+      </div>
+
+      <div class="font-card">
+        <p class="sample f-pt">EJEMPLO</p>
+        <div class="meta">font-family: 'PT Sans', sans-serif;</div>
+      </div>
+
+      <div class="font-card">
+        <p class="sample f-archivo">EJEMPLO</p>
+        <div class="meta">font-family: 'Archivo', sans-serif;</div>
+      </div>
+
+      <div class="font-card">
+        <p class="sample f-work">EJEMPLO</p>
+        <div class="meta">font-family: 'Work Sans', sans-serif;</div>
+      </div>
+
+      <div class="font-card">
+        <p class="sample f-cinzel">EJEMPLO</p>
+        <div class="meta">font-family: 'Cinzel', serif;</div>
+      </div>
+
+      <div class="font-card">
+        <p class="sample f-fjalla">EJEMPLO</p>
+        <div class="meta">font-family: 'Fjalla One', sans-serif;</div>
+      </div>
+
+      <div class="font-card">
+        <p class="sample f-bitter">EJEMPLO</p>
+        <div class="meta">font-family: 'Bitter', serif;</div>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>
